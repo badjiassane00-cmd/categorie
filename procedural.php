@@ -27,3 +27,52 @@ function afficheCategorieSansProduit(array $categories): void
 }
 
 afficheCategorieSansProduit($categories);
+
+function saisieChaine(string $message): string
+{
+    return readline($message);
+}
+
+function champObligatoire(string $value, string $message): bool
+{
+    if (empty($value)) {
+        echo $message . "\n";
+        return false;
+    }
+    return true;
+}
+
+function rechercheCategorieParCle(array $categories, string $key, string $value): int|bool
+{
+    foreach ($categories as $index => $categorie) {
+        if ($categorie[$key] === $value) {
+            return $index;
+        }
+    }
+    return false;
+}
+
+function saisieChampObligatoireEtUnique(array $categories, string $smsSaisie, string $smsError, string $key): string
+{
+    $valueIsValid = true;
+    do {
+        $value = saisieChaine($smsSaisie);
+        $valueIsValid = champObligatoire($value, $smsError);
+        if ($valueIsValid) {
+            $valueIsValid = rechercheCategorieParCle($categories, $key, $value) === false;
+            if (!$valueIsValid) {
+                echo "$key existe deja ...\n";
+            }
+        }
+    } while (!$valueIsValid);
+    return $value;
+}
+
+function enregistrerCategorie(array &$categories): void
+{
+    $code = saisieChampObligatoireEtUnique($categories, "Entrez le code : ", "champ obligatoire", "code");
+    $nom = saisieChampObligatoireEtUnique($categories, "Entrez le nom : ", "champ obligatoire", "nom");
+    $categories[] = ["code" => $code, "nom" => $nom, "produits" => []];
+}
+
+enregistrerCategorie($categories);
