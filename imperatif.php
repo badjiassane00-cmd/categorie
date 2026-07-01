@@ -15,3 +15,8 @@ $categories = [
         "produits" => []
     ]
 ];
+foreach ($categories as $categorie) {
+    if (empty($categorie["produits"])) {
+        echo $categorie["nom"] . "\n";
+    }
+}
