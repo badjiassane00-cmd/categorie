@@ -54,3 +54,25 @@ do {
 
 $categorie = ["code" => $code, "nom" => $nom, "produits" => []];
 $categories[] = $categorie;
+
+$categorieExiste = false;
+$code = readline("saisir le code : ");
+
+foreach ($categories as $index => $categorie) {
+    if ($categorie["code"] === $code) {
+        $categorieExiste = true;
+        break;
+    }
+}
+
+if ($categorieExiste) {
+    $produit = [
+        "nom" => readline("saisir le nom : "),
+        "reference" => readline("saisir la reference : "),
+        "prix" => (int) readline("saisir le prix : "),
+        "quantite" => (int) readline("saisir la quantite : ")
+    ];
+    $categories[$index]["produits"][] = $produit;
+} else {
+    echo "desole, la categorie n'existe pas...\n";
+}
