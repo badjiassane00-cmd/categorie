@@ -97,3 +97,30 @@ function ajouterProduitACategorie(array &$categories): void
 }
 
 ajouterProduitACategorie($categories);
+
+function saisirProduits(): array
+{
+    $produits = [];
+    do {
+        $produit = [
+            "nom" => saisieChaine("saisir le nom : "),
+            "reference" => saisieChaine("saisir la reference : "),
+            "prix" => (int) saisieChaine("saisir le prix : "),
+            "quantite" => (int) saisieChaine("saisir la quantite : ")
+        ];
+        $produits[] = $produit;
+        $choix = strtolower(saisieChaine("voulez vous continuer oui/non : "));
+    } while ($choix === "oui");
+
+    return $produits;
+}
+
+function enregistrerCategorieAvecProduits(array &$categories): void
+{
+    $code = saisieChampObligatoireEtUnique($categories, "Entrez le code : ", "champ obligatoire", "code");
+    $nom = saisieChampObligatoireEtUnique($categories, "Entrez le nom : ", "champ obligatoire", "nom");
+    $produits = saisirProduits();
+    $categories[] = ["code" => $code, "nom" => $nom, "produits" => $produits];
+}
+
+enregistrerCategorieAvecProduits($categories);
