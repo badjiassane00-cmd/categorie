@@ -76,3 +76,24 @@ function enregistrerCategorie(array &$categories): void
 }
 
 enregistrerCategorie($categories);
+
+
+function ajouterProduitACategorie(array &$categories): void
+{
+    $code = saisieChaine("saisir le code : ");
+    $index = rechercheCategorieParCle($categories, "code", $code);
+
+    if ($index !== false) {
+        $produit = [
+            "nom" => saisieChaine("saisir le nom : "),
+            "reference" => saisieChaine("saisir la reference : "),
+            "prix" => (int) saisieChaine("saisir le prix : "),
+            "quantite" => (int) saisieChaine("saisir la quantite : ")
+        ];
+        $categories[$index]["produits"][] = $produit;
+    } else {
+        echo "desole, la categorie n'existe pas...\n";
+    }
+}
+
+ajouterProduitACategorie($categories);
